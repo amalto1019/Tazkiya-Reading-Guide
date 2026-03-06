@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Stepwise Guide to the Books of the Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1509;
+    --parchment: #f7f0e0;
+    --parchment-deep: #ede4cc;
+    --gold: #b8872a;
+    --gold-light: #d4a84b;
+    --forest: #2a3d2e;
+    --forest-mid: #3d5c42;
+    --forest-light: #5a7f5e;
+    --rust: #8b3a2a;
+    --rust-light: #c4553f;
+    --muted: #5a5040;
+    --border: #c8b88a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(184,135,42,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(42,61,46,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .hero-ornament .line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-ornament .line.right {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .arabic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 21px);
+    color: var(--muted);
+    margin-bottom: 24px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  .bismillah {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ── SCHOLAR LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 56px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-family: 'Crimson Text', serif;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── STAGE ── */
+  .stage {
+    margin-bottom: 72px;
+    position: relative;
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .stage-number-wrap {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stage-number {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .stage-meta {
+    flex: 1;
+  }
+
+  .stage-tag {
+    font-size: 11px;
+    font-family: 'Crimson Text', serif;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .stage-subtitle {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .stage-intro {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 28px;
+    padding-left: 68px;
+    border-left: 2px solid var(--border);
+    padding-bottom: 2px;
+  }
+
+  /* ── BOOKS GRID ── */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+
+  .book-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .book-card:hover {
+    box-shadow: 0 6px 28px rgba(42,61,46,0.10);
+    transform: translateY(-2px);
+  }
+
+  .book-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 6px 0 0 6px;
+  }
+
+  .scholar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-family: 'Crimson Text', serif;
+    margin-bottom: 10px;
+    padding: 3px 10px 3px 6px;
+    border-radius: 20px;
+  }
+
+  .scholar-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+
+  .book-arabic {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .book-desc {
+    font-size: 15.5px;
+    color: #3a3020;
+    line-height: 1.75;
+  }
+
+  .book-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .reading-order {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    font-family: 'Crimson Text', serif;
+  }
+
+  /* ── COLORS PER STAGE ── */
+  /* Stage colors */
+  .s1 .stage-number { background: #2a3d2e; }
+  .s1 .stage-tag { color: #2a3d2e; }
+  .s1 .book-card::before { background: #2a3d2e; }
+  .s2 .stage-number { background: #8b3a2a; }
+  .s2 .stage-tag { color: #8b3a2a; }
+  .s2 .book-card::before { background: #8b3a2a; }
+  .s3 .stage-number { background: #3a5c7a; }
+  .s3 .stage-tag { color: #3a5c7a; }
+  .s3 .book-card::before { background: #3a5c7a; }
+  .s4 .stage-number { background: #7a5c2a; }
+  .s4 .stage-tag { color: #7a5c2a; }
+  .s4 .book-card::before { background: #7a5c2a; }
+  .s5 .stage-number { background: #5a3a7a; }
+  .s5 .stage-tag { color: #5a3a7a; }
+  .s5 .book-card::before { background: #5a3a7a; }
+  .s6 .stage-number { background: #3a6a5a; }
+  .s6 .stage-tag { color: #3a6a5a; }
+  .s6 .book-card::before { background: #3a6a5a; }
+  .s7 .stage-number { background: #6a3a4a; }
+  .s7 .stage-tag { color: #6a3a4a; }
+  .s7 .book-card::before { background: #6a3a4a; }
+  .s8 .stage-number { background: #4a5a2a; }
+  .s8 .stage-tag { color: #4a5a2a; }
+  .s8 .book-card::before { background: #4a5a2a; }
+  .s9 .stage-number { background: #4a3a2a; }
+  .s9 .stage-tag { color: #4a3a2a; }
+  .s9 .book-card::before { background: #4a3a2a; }
+
+  /* Scholar badge colors */
+  .ghazali .scholar-badge { background: rgba(42,61,46,0.1); color: #2a3d2e; }
+  .ghazali .scholar-dot { background: #2a3d2e; }
+  .ghazali .book-card::before { }
+
+  .taymiyyah .scholar-badge { background: rgba(139,58,42,0.1); color: #8b3a2a; }
+  .taymiyyah .scholar-dot { background: #8b3a2a; }
+
+  .qayyim .scholar-badge { background: rgba(58,92,122,0.1); color: #3a5c7a; }
+  .qayyim .scholar-dot { background: #3a5c7a; }
+
+  .rajab .scholar-badge { background: rgba(122,92,42,0.1); color: #7a5c2a; }
+  .rajab .scholar-dot { background: #7a5c2a; }
+
+  /* ── DIVIDER ── */
+  .stage-divider {
+    text-align: center;
+    margin: 56px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--border);
+  }
+  .stage-divider::before, .stage-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 48px 32px;
+    background: var(--forest);
+    border-radius: 8px;
+    color: var(--parchment);
+    margin-top: 64px;
+  }
+
+  .closing-ornament {
+    color: var(--gold);
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--gold-light);
+  }
+
+  .closing p {
+    font-size: 17px;
+    opacity: 0.85;
+    max-width: 540px;
+    margin: 0 auto 14px;
+    line-height: 1.85;
+  }
+
+  .closing p em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to {
+    background: var(--parchment-deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 36px;
+    margin-bottom: 56px;
+  }
+
+  .how-to h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--forest);
+    margin-bottom: 14px;
+  }
+
+  .how-to ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .how-to ul li {
+    display: flex;
+    gap: 10px;
+    font-size: 16px;
+    color: var(--muted);
+    align-items: flex-start;
+  }
+
+  .how-to ul li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--forest);
+    color: var(--parchment);
+    border-radius: 8px;
+    padding: 32px 36px;
+    margin-bottom: 56px;
+  }
+
+  .toc h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px 20px;
+  }
+
+  .toc-item {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 15px;
+    opacity: 0.85;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .toc-item:hover { opacity: 1; }
+
+  .toc-num {
+    color: var(--gold);
+    font-size: 12px;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .books-grid { grid-template-columns: 1fr; }
+    .stage-intro { padding-left: 16px; }
+    .hero { padding: 40px 0 32px; }
+    .how-to, .toc { padding: 24px 20px; }
+  }
+
+  /* Geometric SVG decoration */
+  .geo-ornament {
+    display: block;
+    margin: 0 auto;
+    opacity: 0.18;
+    width: 80px;
+    height: 80px;
+  }
+
+  .priority-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    font-style: normal;
+  }
+
+  .priority-start { background: #d4edda; color: #155724; }
+  .priority-deep  { background: #d1ecf1; color: #0c5460; }
+  .priority-when  { background: #fff3cd; color: #856404; }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="hero-ornament">
+      <span class="line"></span>
+      <svg class="geo-ornament" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.6;width:40px;height:40px">
+        <polygon points="40,4 76,20 76,60 40,76 4,60 4,20" stroke="#b8872a" stroke-width="1.5" fill="none"/>
+        <polygon points="40,14 66,26 66,54 40,66 14,54 14,26" stroke="#b8872a" stroke-width="1" fill="none"/>
+        <circle cx="40" cy="40" r="8" stroke="#b8872a" stroke-width="1.2" fill="none"/>
+        <line x1="40" y1="4" x2="40" y2="14" stroke="#b8872a" stroke-width="0.8"/>
+        <line x1="40" y1="66" x2="40" y2="76" stroke="#b8872a" stroke-width="0.8"/>
+        <line x1="4" y1="20" x2="14" y2="26" stroke="#b8872a" stroke-width="0.8"/>
+        <line x1="66" y1="54" x2="76" y2="60" stroke="#b8872a" stroke-width="0.8"/>
+        <line x1="4" y1="60" x2="14" y2="54" stroke="#b8872a" stroke-width="0.8"/>
+        <line x1="66" y1="26" x2="76" y2="20" stroke="#b8872a" stroke-width="0.8"/>
+      </svg>
+      <span class="line right"></span>
+    </div>
+    <div class="arabic-title">A Stepwise Guide to the Books of the Heart</div>
+    <div class="subtitle">Tazkiyat al-Nafs · Purification of the Soul · Medicine for the Inner Self</div>
+    <p class="hero-desc">A curated journey through the spiritual literature of Imām al-Ghazālī, Ibn Taymiyyah, Ibn al-Qayyim, and Ibn Rajab — organized not by scholar, but by where you are in life.</p>
+  </header>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#2a3d2e"></span> Imām al-Ghazālī (d. 505 AH)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#8b3a2a"></span> Ibn Taymiyyah (d. 728 AH)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#3a5c7a"></span> Ibn al-Qayyim (d. 751 AH)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#7a5c2a"></span> Ibn Rajab al-Ḥanbalī (d. 795 AH)</div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="how-to">
+    <h3>How to Use This Guide</h3>
+    <ul>
+      <li>Each stage is defined by a <strong>life circumstance</strong> — find where you are, then begin there. You need not read everything at once.</li>
+      <li>Books marked <span class="priority-badge priority-start">Begin Here</span> are the most accessible entry point for that stage.</li>
+      <li>Books marked <span class="priority-badge priority-deep">Go Deep</span> reward those willing to invest sustained effort.</li>
+      <li>Books marked <span class="priority-badge priority-when">Situational</span> are especially potent at specific moments of need.</li>
+      <li>Many books span multiple stages — trust your instinct if a title draws you in at an unexpected moment.</li>
+    </ul>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h3>Nine Stages of the Journey</h3>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">I</span> The Awakening</div>
+      <div class="toc-item"><span class="toc-num">II</span> The Weight of Sin</div>
+      <div class="toc-item"><span class="toc-num">III</span> The Broken Heart</div>
+      <div class="toc-item"><span class="toc-num">IV</span> Spiritual Stagnation</div>
+      <div class="toc-item"><span class="toc-num">V</span> Financial Hardship</div>
+      <div class="toc-item"><span class="toc-num">VI</span> Relational Turmoil</div>
+      <div class="toc-item"><span class="toc-num">VII</span> Doubts & Whispers</div>
+      <div class="toc-item"><span class="toc-num">VIII</span> The Advanced Seeker</div>
+      <div class="toc-item"><span class="toc-num">IX</span> Confronting Mortality</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 1 — THE AWAKENING
+  ════════════════════════════════════════════ -->
+  <section class="stage s1">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">I</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage One</span>
+        <h2 class="stage-title">The Awakening</h2>
+        <div class="stage-subtitle">Returning to Allah · New beginnings · The first steps on the path</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Whether you are new to the practice of Islam or returning after a period of heedlessness (<em>ghafla</em>), the soul first needs orientation — not advanced theory, but clear, gentle direction. These books function as lanterns for the beginning of the road, establishing the heart's relationship with its Lord before all else.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Bidāyat al-Hidāya</div>
+        <div class="book-arabic">Beginning of Guidance</div>
+        <div class="book-desc">A short, practical manual written for the sincere beginner. Al-Ghazālī strips away complexity and gives a daily framework for worship, character, and avoiding heedlessness. Perhaps the most liveable of his works at the outset.</div>
+        <div class="book-note">Read this <em>before</em> Iḥyā. It is the on-ramp to everything that follows.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Ayyuhā al-Walad</div>
+        <div class="book-arabic">O Young Man / O Dear Son</div>
+        <div class="book-desc">A letter from a teacher to a student who asked: what is the most essential knowledge? Al-Ghazālī's answer is intimate, urgent, and piercing. A single sitting may crack open a heart that years of lectures could not.</div>
+        <div class="book-note">Short enough to read in one hour; substantial enough to return to for a lifetime.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Al-ʿUbūdiyyah</div>
+        <div class="book-arabic">Servitude / True Servanthood to Allah</div>
+        <div class="book-desc">Ibn Taymiyyah reorients the awakening soul around the correct understanding of worship. The human being was made to be a servant of Allah alone — and this short treatise explains, with profound depth, what that truly means and how to live it.</div>
+        <div class="book-note">Read slowly. Every page requires reflection before moving on.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Fawāʾid</div>
+        <div class="book-arabic">The Benefits / A Collection of Wise Sayings</div>
+        <div class="book-desc">Written during Ibn al-Qayyim's own period of spiritual retreat and contemplation. Not a linear argument but a galaxy of reflections on the heart, the Qurʾān, creation, and the soul's journey. For those whose awakening came through thinking rather than feeling.</div>
+        <div class="book-note">Open to any page. This book rewards non-linear reading and personal contemplation.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Kalimāt al-Ikhlāṣ</div>
+        <div class="book-arabic">The Word of Sincerity — on Lā ilāha illā Allāh</div>
+        <div class="book-desc">A meditation on the most foundational statement a Muslim utters. Ibn Rajab shows that <em>lā ilāha illā Allāh</em> is not merely a declaration, but a comprehensive reorientation of the heart away from everything that is not Allah. The proper starting point of all inner work.</div>
+        <div class="book-note">Pair this with Ibn Taymiyyah's <em>Al-ʿUbūdiyyah</em> for a complete foundation.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 2 — THE WEIGHT OF SIN
+  ════════════════════════════════════════════ -->
+  <section class="stage s2">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">II</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Two</span>
+        <h2 class="stage-title">The Weight of Sin</h2>
+        <div class="stage-subtitle">Repentance · Guilt · Breaking bad habits · Addiction · Shame</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      No soul on this path escapes the weight of its own wrongs. This stage is for those crushed by shame, trapped in cycles of sin and regret, or struggling to find a way back after repeated failure. The scholars were not naive about how deeply sin wounds the heart — and how complete the mercy of Allah truly is.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Iḥyāʾ ʿUlūm al-Dīn — Book of Repentance</div>
+        <div class="book-arabic">Revival of the Religious Sciences, Vol. IV</div>
+        <div class="book-desc">The quarter on destructive vices and the standalone book on repentance within the Iḥyāʾ is one of the most clinically precise and spiritually tender treatments of tawbah ever written. Al-Ghazālī addresses the psychology of sin, its root causes in the heart, and the conditions for genuine repentance.</div>
+        <div class="book-note">If reading the full Iḥyāʾ is not yet possible, the standalone chapter on Tawbah can be read independently.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Mukāshafat al-Qulūb</div>
+        <div class="book-arabic">The Unveiling of Hearts</div>
+        <div class="book-desc">A direct, almost confrontational catalogue of the diseases of the inner self — arrogance, envy, heedlessness — alongside their cures. Less refined than the Iḥyāʾ but more immediate. Useful when you need to name what is wrong before you can fix it.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Al-Ḥasanāt wa al-Sayyiʾāt</div>
+        <div class="book-arabic">Good Deeds and Bad Deeds — their Effects on the Heart and World</div>
+        <div class="book-desc">Ibn Taymiyyah's most penetrating analysis of how sin accumulates in the heart and in the world, and how good deeds truly expiate and restore. Fundamental for understanding why sins feel self-compounding, and why repentance is never too late.</div>
+        <div class="book-note">Also found within Majmūʿ al-Fatāwā. Many published as standalone treatises.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Al-Dāʾ wa al-Dawāʾ</div>
+        <div class="book-arabic">The Disease and the Cure</div>
+        <div class="book-desc">The most important book for someone trapped in recurring sin. Ibn al-Qayyim diagnoses the spiritual diseases of desire, procrastination, and self-deception with astonishing psychological precision. Then he prescribes, in order, the remedies. Unflinching and deeply compassionate at once.</div>
+        <div class="book-note"><strong>This is perhaps the single most important book for anyone struggling with habitual sin.</strong> Do not delay reading it.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Ighāthat al-Lahfān min Maṣāyid al-Shayṭān</div>
+        <div class="book-arabic">Aid for the Yearning One from the Traps of Satan</div>
+        <div class="book-desc">A comprehensive map of how Iblīs wages war on the human heart — step by step, sin by sin, whisper by whisper. Reading this book makes the mechanics of spiritual struggle legible. Essential for someone who cannot understand why they keep falling into the same traps.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Jāmiʿ al-ʿUlūm wa al-Ḥikam</div>
+        <div class="book-arabic">Compendium of Sciences and Wisdoms — selected aḥādīth</div>
+        <div class="book-desc">Ibn Rajab's commentary on the Forty Hadith of al-Nawawī contains luminous passages on repentance, sincerity, and guarding the self. In particular, his commentary on Ḥadīth 2 (on Islām, Īmān, Iḥsān) and Ḥadīth 5 (on innovations and sincerity) anchor the repenting heart in the Sunnah.</div>
+        <div class="book-note">Read the full text, but let the sections on repentance and the lawful anchor your practice.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 3 — THE BROKEN HEART
+  ════════════════════════════════════════════ -->
+  <section class="stage s3">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">III</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Three</span>
+        <h2 class="stage-title">The Broken Heart</h2>
+        <div class="stage-subtitle">Grief · Loss · Anxiety · Depression · Trauma · Suffering</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      When life collapses — through the death of a loved one, betrayal, illness, or crushing anxiety — the soul does not need theology first. It needs to know it is not alone in its pain, and that its suffering has meaning before Allah. These books speak directly to the wounded heart.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Iḥyāʾ — Book of Patience and Gratitude</div>
+        <div class="book-arabic">Kitāb al-Ṣabr wa al-Shukr (Vol. IV of the Iḥyāʾ)</div>
+        <div class="book-desc">Al-Ghazālī's treatment of patience (<em>ṣabr</em>) is one of the most complete ever written. He traces its levels, its relationship to grief, and — crucially — explains why the heart that truly trusts Allah eventually discovers that even affliction is a form of gift. One of the most comforting books in Islamic tradition.</div>
+        <div class="book-note">Read alongside Ibn al-Qayyim's <em>ʿUddat al-Ṣābirīn</em> for a complete treatment.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Iḥtijāj bil-Qadar</div>
+        <div class="book-arabic">On Reliance Upon Divine Decree</div>
+        <div class="book-desc">Ibn Taymiyyah addresses the profound question of why Allah allows suffering. This short treatise is not cold philosophy — it is a personal, pastorally-minded engagement with the problem of pain, written by a scholar who was himself imprisoned and persecuted. For those asking "why did Allah let this happen?"</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">ʿUddat al-Ṣābirīn wa Dhakhīrat al-Shākirīn</div>
+        <div class="book-arabic">The Provision of the Patient and the Treasure of the Grateful</div>
+        <div class="book-desc">Ibn al-Qayyim's masterwork on patience. He dissects the anatomy of hardship, categorizes what the human being owes to Allah during affliction, and builds a complete spiritual philosophy from the Qurʾān and Sunnah. Profound, yet never clinical — he writes as someone who has himself ached.</div>
+        <div class="book-note"><strong>The most complete book on grief and suffering from this school.</strong> Read it slowly, a chapter at a time.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Miftāḥ Dār al-Saʿādah</div>
+        <div class="book-arabic">The Key to the Abode of Happiness</div>
+        <div class="book-desc">A sweeping work on the nature of human flourishing under Allah. For the person in pain who needs to rebuild their entire framework of what "a good life" means — not prosperity, not comfort, but closeness to Allah. Re-anchors the grieving heart in a vision of real success.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Kashf al-Kurba fī Waṣf Ḥāl Ahl al-Ghurba</div>
+        <div class="book-arabic">Relieving Distress — On the State of the Strangers</div>
+        <div class="book-desc">Written for those who feel alienated, isolated, or estranged — from the world, from community, or from their former selves after calamity. Ibn Rajab draws on the hadith of the Prophet ﷺ on the "strangers" who will hold fast to the religion, transforming the pain of isolation into an identity of honor.</div>
+        <div class="book-note">One of the most emotionally resonant short works in Islamic literature. Read it in a single sitting.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 4 — SPIRITUAL STAGNATION
+  ════════════════════════════════════════════ -->
+  <section class="stage s4">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">IV</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Four</span>
+        <h2 class="stage-title">Spiritual Stagnation</h2>
+        <div class="stage-subtitle">Weak īmān · Spiritual dryness · Loss of khushūʿ · Feeling disconnected</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Perhaps the most common complaint: "I pray, I fast, I do the outward forms — but my heart feels hollow. My ṣalāh does not move me. I have not cried in worship in years." Spiritual stagnation is not a sign of hypocrisy but of a heart that has not yet been properly illuminated. These books diagnose and treat the hardened heart.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Iḥyāʾ — The Wonders of the Heart</div>
+        <div class="book-arabic">Kitāb Sharḥ ʿAjāʾib al-Qalb (Vol. III of the Iḥyāʾ)</div>
+        <div class="book-desc">The finest single chapter of the Iḥyāʾ for the spiritually stagnant. Al-Ghazālī describes the nature of the heart (<em>qalb</em>), its faculties, the causes of its hardness, and the medicines that restore its life. Written with the precision of a physician and the tenderness of a spiritual father.</div>
+        <div class="book-note">This chapter alone justifies reading the entire Iḥyāʾ. It is the anatomical map of your inner life.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Kīmiyāʾ al-Saʿādah</div>
+        <div class="book-arabic">The Alchemy of Happiness</div>
+        <div class="book-desc">Al-Ghazālī's Persian digest of the Iḥyāʾ — more accessible, more personal, and structured around the journey from self-knowledge to divine proximity. Ideal for the person who finds the full Iḥyāʾ overwhelming. Contains a luminous section on the diseases of the heart and their cures.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Kitāb al-Īmān</div>
+        <div class="book-arabic">The Book of Faith</div>
+        <div class="book-desc">For the person who wonders: "Is my faith even real? Why does it not feel like anything?" Ibn Taymiyyah's definitive work on the nature of faith explains why īmān increases and decreases, how actions strengthen belief, and what the relationship between the heart, the tongue, and the limbs truly is.</div>
+        <div class="book-note">This is the doctrinal foundation beneath all tazkiyah work. Required reading for the serious student.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Al-Wābil al-Ṣayyib min al-Kalim al-Ṭayyib</div>
+        <div class="book-arabic">The Abundant Rain from Pure Words</div>
+        <div class="book-desc">A practical manual on the acts of the heart and tongue that enrich spiritual life — dhikr, duʿāʾ, reflection, love of Allah. Ibn al-Qayyim lists over seventy benefits of remembrance and explains the mechanics of how the heart is nourished. For the person who wants to know <em>what to do</em> about a dead heart.</div>
+        <div class="book-note">One of Ibn al-Qayyim's most beloved and practical short works. Begin here if you want a concrete action plan.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Laṭāʾif al-Maʿārif</div>
+        <div class="book-arabic">The Subtleties of Knowledge — Seasonal Worship Through the Year</div>
+        <div class="book-desc">Ibn Rajab structures the spiritual calendar — Rajab, Shaʿbān, Ramaḍān, ʿĀshūrāʾ, ʿĪd — as a series of divine opportunities to revive the heart. For the spiritually stagnant, this book restores a sense of rhythm, anticipation, and sacred time. It teaches you to <em>want</em> to draw close to Allah again.</div>
+        <div class="book-note">Read the sections on Ramaḍān and Shaʿbān first, then the full text in sequence with the Islamic calendar.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 5 — FINANCIAL HARDSHIP
+  ════════════════════════════════════════════ -->
+  <section class="stage s5">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">V</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Five</span>
+        <h2 class="stage-title">Financial Hardship & the Tight Fist of the World</h2>
+        <div class="stage-subtitle">Poverty · Fear of rizq · Debt · Material worry · Misplaced love of wealth</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Money-anxiety is among the most spiritually corrosive experiences — it consumes the heart's attention, displaces tawakkul, and can gradually replace Allah with dunya as the object of dependence. Whether you are in poverty or simply enslaved by fear of poverty, these works address the heart's relationship with provision.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Iḥyāʾ — Book of Poverty and Abstinence</div>
+        <div class="book-arabic">Kitāb al-Faqr wa al-Zuhd (Vol. IV of the Iḥyāʾ)</div>
+        <div class="book-desc">Al-Ghazālī's extended meditation on voluntary poverty and renunciation of the world. He does not romanticize poverty but explains the spiritual gift it can contain: the liberation of the heart from dependence on anything other than Allah. For the believer in financial hardship, this reframes suffering as potential closeness.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Iḥyāʾ — Book of Tawakkul</div>
+        <div class="book-arabic">Kitāb al-Tawakkul wa al-Tafwīḍ (Vol. IV of the Iḥyāʾ)</div>
+        <div class="book-desc">The definitive classical treatment of reliance upon Allah. Al-Ghazālī addresses a common confusion: does tawakkul mean abandoning all effort? He clarifies what the heart must do even while the hands work — and shows that true reliance is a state of the heart, not the idleness of the body.</div>
+        <div class="book-note">The section on the three levels of tawakkul is worth memorizing.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Tawakkul wa al-Asbāb</div>
+        <div class="book-arabic">On Tawakkul and the Use of Means (from Majmūʿ al-Fatāwā)</div>
+        <div class="book-desc">Ibn Taymiyyah's precise analysis of how a Muslim relates to worldly causes while trusting in Allah alone. He dismantles false piety (abandoning all means under the guise of trust) while equally dismantling worldliness (relying entirely on means while forgetting Allah). A corrective for distorted thinking about wealth and provision.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Miftāḥ Dār al-Saʿādah — On Tawakkul</div>
+        <div class="book-arabic">Key to the Abode of Happiness, selected chapters</div>
+        <div class="book-desc">Ibn al-Qayyim's treatment of reliance, contentment (<em>qanāʿah</em>), and the heart's relationship with provision is among the most nuanced in Islamic literature. He shows that the real poverty is not material but spiritual — the poverty of the heart that has lost its connection to the source of all sustenance.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Jāmiʿ al-ʿUlūm — Selected Aḥādīth on Rizq & Contentment</div>
+        <div class="book-arabic">Compendium of Sciences and Wisdoms — Ḥadīth 13, 19, 30</div>
+        <div class="book-desc">Ibn Rajab's commentary on the hadith of the Prophet ﷺ — especially on the angel writing each person's provision before birth (Ḥadīth 4 of Nawawī) and on contentment with little — is grounding reading for anyone whose heart is consumed by financial fear. The Prophetic teachings on rizq anchor the believer firmly.</div>
+        <div class="book-note">The commentary on Ḥadīth 10 (on contentment) is especially powerful for financial anxiety.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 6 — RELATIONAL TURMOIL
+  ════════════════════════════════════════════ -->
+  <section class="stage s6">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">VI</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Six</span>
+        <h2 class="stage-title">Relational Turmoil</h2>
+        <div class="stage-subtitle">Marriage strain · Family conflict · Social injustice · Loneliness · Broken brotherhood</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Much of the soul's daily trial takes place in the space between people. Marriages fracture, parents wound their children, friends betray, and communities exclude. The heart cannot be pure if it is perpetually enraged, envious, or broken-hearted over human relationships. These books apply tazkiyah specifically to the relational self.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Iḥyāʾ — Book of Social Intercourse & Brotherhood</div>
+        <div class="book-arabic">Kitāb Ādāb al-ʿIshra wa al-Ukhuwwa (Vol. II of the Iḥyāʾ)</div>
+        <div class="book-desc">Al-Ghazālī sets out the etiquette and obligations of human relationships in extraordinary detail. Rights of neighbors, friends, spouses, relatives, and strangers — and the inner states (sincerity, humility, generosity) that make relationships Islamically sound. The manual for repairing a broken social life.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Iḥyāʾ — Book on the Evils of the Tongue</div>
+        <div class="book-arabic">Kitāb Āfāt al-Lisān (Vol. III of the Iḥyāʾ)</div>
+        <div class="book-desc">More relational conflict originates in speech than in action. This chapter is a diagnostic tool: backbiting, slander, argumentation, flattery, excessive talk. Al-Ghazālī traces each vice to its root in the heart and prescribes both outward and inward cures. Essential for anyone whose relationships are being damaged by their own words.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Istiqāma</div>
+        <div class="book-arabic">Steadfastness — On the Balanced Path</div>
+        <div class="book-desc">Ibn Taymiyyah's two-volume work on steadfastness includes rich passages on dealing with injustice from others, maintaining spiritual equilibrium when wronged, and the inner posture a Muslim must hold when they cannot change their circumstances. Vital for those suffering at the hands of unjust people or institutions.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Rawḍat al-Muḥibbīn wa Nuzhat al-Mushtāqīn</div>
+        <div class="book-arabic">The Garden of Lovers</div>
+        <div class="book-desc">Ibn al-Qayyim's exploration of love — human and divine — including the diseases that corrupt it (obsession, jealousy, misplaced attachment) and how to redirect love toward its proper object. For those struggling with destructive love, attachment, or the pain of rejection. Also helps married couples understand the Islamic vision of companionship.</div>
+        <div class="book-note">A more personal and literary work than his others. Reads unlike anything else he wrote.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Jāmiʿ al-ʿUlūm — On Brotherhood, Justice & Social Ethics</div>
+        <div class="book-arabic">Selected Aḥādīth from the Compendium</div>
+        <div class="book-desc">Ibn Rajab's commentaries on the hadith dealing with Muslim brotherhood, avoiding harm to others, and the rights of the community build a robust Sunnah-grounded framework for navigating relational difficulty. His commentary on the hadith "None of you truly believes until he loves for his brother what he loves for himself" is particularly transformative.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 7 — DOUBTS & WHISPERS
+  ════════════════════════════════════════════ -->
+  <section class="stage s7">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">VII</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Seven</span>
+        <h2 class="stage-title">Doubts & Whispers</h2>
+        <div class="stage-subtitle">Waswāsa · Theological doubts · Compulsive thoughts · Overthinking worship</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Waswāsa — the whispering of Shayṭān — can be nearly paralyzing. Some experience it as obsessive doubts in ṣalāh or ṭahāra. Others feel it as existential theological uncertainty: "Is Allah real? Is any of this true?" Both require different but related treatments. These scholars wrote some of the most rigorous and compassionate responses to doubt in Islamic history.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Iḥyāʾ — On Waswāsa & the Heart's Enemies</div>
+        <div class="book-arabic">Kitāb Sharḥ ʿAjāʾib al-Qalb — sections on Shayṭānic whispers</div>
+        <div class="book-desc">Al-Ghazālī identifies the mechanics of Shayṭānic whispers with the precision of a theologian and the empathy of a counselor. He explains why the worshipper plagued by doubts is often more spiritually sincere than the one who feels nothing — and gives practical means to cut the whispers off at the root.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Darʾ Taʿāruḍ al-ʿAql wa al-Naql</div>
+        <div class="book-arabic">Averting the Conflict Between Reason and Revelation</div>
+        <div class="book-desc">For serious intellectual doubt — "Can I trust revelation? Does reason contradict faith?" — this is Ibn Taymiyyah's magnum opus. He dismantles the premise that reason and revelation are inherently in conflict, showing how apparent contradictions arise from errors in reasoning or understanding. A formidable intellectual anchor.</div>
+        <div class="book-note">This is advanced reading. Begin with his shorter treatises if the scale feels overwhelming.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Al-ʿAqīda al-Wāsiṭiyya</div>
+        <div class="book-arabic">The Creed of Wāsiṭ</div>
+        <div class="book-desc">A foundational summary of Sunnī creed. For the doubting person whose uncertainty is creedal rather than ritual, this short text grounds faith in the Qurʾān and authentic Sunnah rather than speculative theology. Studying it with commentary can dissolve many doubts before they become entrenched.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Ighāthat al-Lahfān — Vol. II on Shayṭānic Traps</div>
+        <div class="book-arabic">Aid for the Yearning One — Volume Two</div>
+        <div class="book-desc">Ibn al-Qayyim devotes the second volume of this work to the detailed strategies Iblīs uses against the believer's heart and mind. He addresses waswāsa in worship with particular depth, providing one of the most pragmatic and spiritually grounded treatments of religious compulsion and obsessive doubt in classical literature.</div>
+        <div class="book-note"><strong>For anyone experiencing OCD-like religious doubt or compulsive worship doubts, this is essential reading.</strong></div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Shifāʾ al-ʿAlīl fī Masāʾil al-Qaḍāʾ wa al-Qadr</div>
+        <div class="book-arabic">Healing the Sick — on Divine Decree and Will</div>
+        <div class="book-desc">For those whose doubt centers on qadar — "Why did Allah will this? How can I be held responsible?" — this is the definitive treatment. Ibn al-Qayyim navigates the most difficult questions of divine will with consummate care, never dismissing the questioner, always returning to a vision of Allah's wisdom and mercy.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Kalimāt al-Ikhlāṣ — On the Heart's Certainty</div>
+        <div class="book-arabic">The Word of Sincerity</div>
+        <div class="book-desc">Ibn Rajab's meditation on <em>lā ilāha illā Allāh</em> as the foundation of all certainty. For the doubting heart, returning again and again to the meaning of this declaration — not as intellectual exercise but as heart-practice — is the most reliable cure. Ibn Rajab shows how this single phrase contains all one needs to anchor faith.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 8 — THE ADVANCED SEEKER
+  ════════════════════════════════════════════ -->
+  <section class="stage s8">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">VIII</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Eight</span>
+        <h2 class="stage-title">The Advanced Seeker</h2>
+        <div class="stage-subtitle">Higher stations of the soul · Sustained practice · The long road of tazkiyah</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      After years of sincere practice, the seeker begins to encounter subtler territory: the refined diseases of the ego — hidden arrogance, subtle <em>riyāʾ</em>, attachment to spiritual states themselves. The advanced seeker also craves a map of the stations ahead. These masterworks were written precisely for this stage.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Iḥyāʾ ʿUlūm al-Dīn — Complete</div>
+        <div class="book-arabic">The Revival of the Religious Sciences (4 Volumes)</div>
+        <div class="book-desc">The greatest work of Islamic spirituality. Organized as four quarters — Acts of Worship, Social Customs, the Destructive Vices of the Heart, and the Saving Virtues — the Iḥyāʾ is an entire civilization of inner knowledge. Reading it in full, with contemplation, is a life's project and a life's reward. No serious student of tazkiyah leaves this behind.</div>
+        <div class="book-note">Allot two to three years for a full reading with reflection. Do not rush it.</div>
+      </div>
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Minhāj al-ʿĀbidīn</div>
+        <div class="book-arabic">The Path of the Worshippers to the Garden of the Lord of the Worlds</div>
+        <div class="book-desc">Al-Ghazālī's final major work — written near the end of his life, it describes the journey to Allah through seven stages: knowledge, repentance, obstacles, impediments, incentives, the road, and the praise of Allah. Considered his most complete spiritual itinerary. For those who want not just concepts but a road map for a life of worship.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Al-Istiqāma (Complete)</div>
+        <div class="book-arabic">Steadfastness on the Path</div>
+        <div class="book-desc">Ibn Taymiyyah's most sustained engagement with the spiritual path. Written in prison, it addresses the nature of wilāya (closeness to Allah), the stations of the heart, the relationship between knowledge and action, and the dangers of spiritual innovation. An indispensable counterpart to the Sufi-influenced approach of al-Ghazālī.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Madārij al-Sālikīn</div>
+        <div class="book-arabic">The Stations of the Wayfarers — Commentary on Manāzil al-Sāʾirīn</div>
+        <div class="book-desc">The supreme work of Islamic spiritual cartography. Ibn al-Qayyim's three-volume commentary on al-Harawī's <em>Manāzil al-Sāʾirīn</em> maps every station and state of the heart's journey to Allah — from repentance and vigilance through love, longing, nearness, and beyond. No other work covers the interior life of the Muslim with such precision and depth. A lifetime companion.</div>
+        <div class="book-note"><strong>This is the summit of this entire reading list.</strong> Return to it repeatedly at different stages of your life.</note></div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Laṭāʾif al-Maʿārif (Complete) + Sharḥ ʿIlal al-Tirmidhī</div>
+        <div class="book-arabic">The Subtleties of Knowledge + Commentary on the ʿIlal of al-Tirmidhī</div>
+        <div class="book-desc">At the advanced stage, Ibn Rajab reveals himself as a scholar of extraordinary subtlety. The complete <em>Laṭāʾif</em> is a masterpiece of seasonal worship, while his hadith sciences work shows how the highest spiritual knowledge is rooted in meticulous adherence to the Sunnah. He models how scholarly depth and spiritual depth are one and the same.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STAGE 9 — CONFRONTING MORTALITY
+  ════════════════════════════════════════════ -->
+  <section class="stage s9">
+    <div class="stage-header">
+      <div class="stage-number-wrap">
+        <div class="stage-number">IX</div>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-tag">Stage Nine</span>
+        <h2 class="stage-title">Confronting Mortality</h2>
+        <div class="stage-subtitle">Death · Terminal illness · Preparing the soul · Life's final chapter</div>
+      </div>
+    </div>
+    <p class="stage-intro">
+      Whether facing one's own death, the loss of someone beloved, or the gradual awakening that comes with age — sooner or later every soul must look directly at the end of this world and what lies beyond it. These works were written for precisely that confrontation, and they transform death from a source of dread into the most powerful motivator for life.
+    </p>
+    <div class="books-grid">
+
+      <div class="book-card ghazali">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Imām al-Ghazālī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Iḥyāʾ — Book of Death & the Afterlife</div>
+        <div class="book-arabic">Kitāb Dhikr al-Mawt wa mā baʿdahu (Vol. IV of the Iḥyāʾ)</div>
+        <div class="book-desc">The most famous chapter of the Iḥyāʾ and one of the most read texts in Islamic history. Al-Ghazālī walks the reader through the dying process, the grave, the resurrection, and the scales — not to terrify but to awaken. He draws on ḥadīth and the accounts of the righteous to make the unseen tangibly real. A book that changes how one lives, not just how one dies.</div>
+        <div class="book-note">This has been read as part of the preparation of dying Muslims for centuries. Do not wait until the end of life to read it.</div>
+      </div>
+
+      <div class="book-card taymiyyah">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Taymiyyah</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Takhwīf min al-Nār</div>
+        <div class="book-arabic">Warning from the Fire</div>
+        <div class="book-desc">Ibn Taymiyyah's treatise on the reality of Jahannam, drawing on Qurʾānic descriptions and authentic hadith. Though primarily a reminder of divine justice, the work ultimately aims at motivating the reader toward the mercy of Allah while there is still time. For those whose hearts have grown heedless of the weight of accountability.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Al-Rūḥ</div>
+        <div class="book-arabic">The Soul</div>
+        <div class="book-desc">Ibn al-Qayyim's exploration of the soul — what happens to it at death, in the grave, at the resurrection. He engages with the deepest questions about the nature of the self and its relationship to the body, life, and eternity. Both scholarly and profoundly moving. For the person who wants to understand what they truly are and where they are going.</div>
+        <div class="book-note">Some scholars debate the attribution, but it remains one of the greatest works on the soul in Islamic tradition.</div>
+      </div>
+
+      <div class="book-card qayyim">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn al-Qayyim</div>
+        <div class="reading-order priority-badge priority-deep">Go Deep</div>
+        <div class="book-title">Ḥādī al-Arwāḥ ilā Bilād al-Afrāḥ</div>
+        <div class="book-arabic">Giving Life to Souls — The Description of Jannah</div>
+        <div class="book-desc">A luminous counterpart to all books on death and hellfire. Ibn al-Qayyim devotes this entire work to the paradise promised to the believers — its rivers, its dwellings, its faces, its supreme pleasure of seeing Allah. Reading this transforms death from terminus to threshold. The most hope-generating of all his major works.</div>
+        <div class="book-note">Read this alongside the chapter on death in the Iḥyāʾ. Fear and hope, balanced, produce the highest tawakkul.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-start">Begin Here</div>
+        <div class="book-title">Aḥwāl al-Qubūr wa Aḥwāl Asukāniha ilā al-Nushūr</div>
+        <div class="book-arabic">The States of the Graves and Their Inhabitants Until the Resurrection</div>
+        <div class="book-desc">Ibn Rajab gathers the authentic narrations on the life of the grave — the questioning, the contraction and expansion of the barzakh, the company of the righteous dead — into a systematic and sobering account. Less terrifying than one might expect, because throughout, the emphasis falls on what <em>can still be done</em> to prepare.</div>
+      </div>
+
+      <div class="book-card rajab">
+        <div class="scholar-badge"><span class="scholar-dot"></span>Ibn Rajab al-Ḥanbalī</div>
+        <div class="reading-order priority-badge priority-when">Situational</div>
+        <div class="book-title">Al-Takhwīf min al-Nār wa al-Taʿrīf bi-Ḥāl Dār al-Bawār</div>
+        <div class="book-arabic">Warning from the Fire — The Description of the Abode of Ruin</div>
+        <div class="book-desc">Ibn Rajab's parallel work on the fire gathers every Qurʾānic description and authentic hadith on Jahannam into a systematic account meant not to paralyze but to awaken. The believer who reads this does not despair — they repent, they work, and they cling to the mercy of Allah with renewed urgency.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CLOSING ── -->
+  <div class="closing">
+    <div class="closing-ornament">✦ ✦ ✦</div>
+    <h2>A Final Word</h2>
+    <p>
+      These scholars did not write about the heart from a distance. Al-Ghazālī abandoned wealth and fame to pursue sincerity. Ibn Taymiyyah was imprisoned and died in a cell, writing with charcoal on prison walls. Ibn al-Qayyim wept through the night in prayer. Ibn Rajab renounced the world for the study of ḥadīth. They knew these roads not as theories but as <em>lived territory</em>.
+    </p>
+    <p>
+      Every book on this list was written by someone who understood that the journey of the heart is the most important journey a human being will ever take — and that Allah, the Ever-Near, is always closer to the sincere seeker than they imagine.
+    </p>
+    <p style="margin-top:20px; font-style:italic; color:#d4a84b;">
+      "Verily, Allah does not look at your forms or your wealth, but He looks at your hearts and your deeds." — Ṣaḥīḥ Muslim
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
